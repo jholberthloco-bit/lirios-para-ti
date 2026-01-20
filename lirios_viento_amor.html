@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Lirios para ti</title>
+
+<style>
+/* FONDO */
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at top, #ffffff, #fde7ef);
+    font-family: "Georgia", serif;
+}
+
+/* CONTENEDOR */
+.contenedor{
+    text-align:center;
+}
+
+/* RAMO */
+.ramo{
+    position:relative;
+    width:420px;
+    height:460px;
+    margin:auto;
+}
+
+/* TALLOS */
+.tallo{
+    position:absolute;
+    bottom:0;
+    width:6px;
+    height:220px;
+    background: linear-gradient(#2e7d32, #1b5e20);
+    left:50%;
+    transform:translateX(-50%);
+}
+
+/* LIRIO */
+.lirio{
+    position:absolute;
+    bottom:210px;
+    width:130px;
+    height:160px;
+    transform-origin: bottom center;
+    animation:
+        florecer 3s ease-out forwards,
+        viento 6s ease-in-out infinite;
+    transform: scale(0);
+}
+
+/* PÉTALOS */
+.petalo{
+    position:absolute;
+    width:60px;
+    height:120px;
+    background: linear-gradient(#ffffff, #f8bbd0);
+    border-radius: 50% 50% 60% 60%;
+    box-shadow: 0 0 14px rgba(255,182,193,0.8);
+}
+
+.petalo.centro{
+    left:35px;
+    top:0;
+}
+
+.petalo.izq{
+    left:-5px;
+    top:25px;
+    transform: rotate(-35deg);
+}
+
+.petalo.der{
+    right:-5px;
+    top:25px;
+    transform: rotate(35deg);
+}
+
+/* ESTAMBRES */
+.estambres{
+    position:absolute;
+    width:6px;
+    height:40px;
+    background: gold;
+    left:62px;
+    top:55px;
+    border-radius: 10px;
+}
+
+/* ANIMACIONES */
+@keyframes florecer{
+    to{ transform: scale(1); }
+}
+
+@keyframes viento{
+    0%,100%{ transform: rotate(0deg) scale(1); }
+    50%{ transform: rotate(2deg) scale(1); }
+}
+
+/* MENSAJE */
+.mensaje{
+    margin-top:40px;
+    font-size:22px;
+    color:#6a1b9a;
+    max-width:540px;
+    opacity:0;
+    animation: aparecer 2.5s ease-in forwards;
+    animation-delay: 3.5s;
+}
+
+@keyframes aparecer{
+    to{ opacity:1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="ramo">
+
+        <div class="lirio" style="left:145px; animation-delay:0s;">
+            <div class="petalo centro"></div>
+            <div class="petalo izq"></div>
+            <div class="petalo der"></div>
+            <div class="estambres"></div>
+        </div>
+
+        <div class="lirio" style="left:30px; animation-delay:0.7s;">
+            <div class="petalo centro"></div>
+            <div class="petalo izq"></div>
+            <div class="petalo der"></div>
+            <div class="estambres"></div>
+        </div>
+
+        <div class="lirio" style="left:260px; animation-delay:1.4s;">
+            <div class="petalo centro"></div>
+            <div class="petalo izq"></div>
+            <div class="petalo der"></div>
+            <div class="estambres"></div>
+        </div>
+
+        <div class="tallo"></div>
+    </div>
+
+    <div class="mensaje">
+        Como estos lirios que florecen con el tiempo<br>
+        y se mecen suavemente con el viento,<br><br>
+        así es mi amor por ti:<br>
+        paciente, sincero y eterno.<br>
+        Elegirte cada día es mi mayor alegría. 🤍
+    </div>
+
+</div>
+
+</body>
+</html>
